@@ -1,1 +1,12 @@
 ---
+version: 3
+
+images:
+    base_image:
+        name: 'registry.redhat.io/ansible-automation-platform-27/ee-minimal-rhel9:2.16-1796264864'
+dependencies:
+    galaxy:
+        collections:
+            - name: dynatrace.event_driven_ansible
+options:
+  package_manager_path: /usr/bin/microdnf
