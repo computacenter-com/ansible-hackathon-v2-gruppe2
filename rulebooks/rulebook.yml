@@ -3,9 +3,9 @@
   hosts: all
   sources:
     - name: Dynatrace pdp64132
-          dynatrace.event_driven_ansible.dt_esa_api:
-            dt_api_host: "https://pdp64132.live.dynatrace.com"
-            dt_api_token: 'Hackathon@2026'
+      dynatrace.event_driven_ansible.dt_esa_api:
+        dt_api_host: "https://pdp64132.live.dynatrace.com"
+        dt_api_token: 'Hackathon@2026'
 
   rules:
     - name: API Endpoint not available
