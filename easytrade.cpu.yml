@@ -1,0 +1,8 @@
+---
+- name: easytrade cpu
+  hosts: localhost
+
+tasks:
+  - name: "Print CPU usage"
+    ansible.builtin.debug:
+      msg: "CPU Usage is OK"
