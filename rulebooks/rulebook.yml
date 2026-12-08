@@ -1,12 +1,16 @@
 ---
-- name: dynatrace
-  hosts: localhost
+- name: Listen for events on dt_webhook
+  hosts: all
   sources:
-    - eda.builtin.range:
-        limit: 5
+    - dynatrace.event_driven_ansible.dt_webhook: # use dt_webhook as source for tests with local ansible-rulebook
+        host: 0.0.0.0
+        port: 5000
+        token: '{{ dt_webhook_token }}'
+
   rules:
-    - name: EasyTrade
-      condition: event.i == 1
+    - name: API Endpoint not available
+      condition: event.payload.eventData["event.name"] is match ("Monitoring not available")
       action:
-        run_playbook:
-          name: easytrade.cpu.yml
+        run_job_template:
+          name: "Trigger test playbook"
+          organization: "Default"
