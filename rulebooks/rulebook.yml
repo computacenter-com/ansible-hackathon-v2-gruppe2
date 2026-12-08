@@ -2,10 +2,10 @@
 - name: Listen for events on dt_webhook
   hosts: all
   sources:
-    - dynatrace.event_driven_ansible.dt_webhook: # use dt_webhook as source for tests with local ansible-rulebook
-        host: 0.0.0.0
-        port: 5000
-        token: 'Hackathon@2026'
+    - name: Dynatrace pdp64132
+          dynatrace.event_driven_ansible.dt_esa_api:
+            dt_api_host: "https://pdp64132.live.dynatrace.com"
+            dt_api_token: 'Hackathon@2026'
 
   rules:
     - name: API Endpoint not available
